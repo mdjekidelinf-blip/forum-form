@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استمارة المشاركة في منتديات الأعمال بين الأدمغة والصناعيين</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      width: 95%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 130px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #1d4ed8;
+      margin-bottom: 25px;
+      font-size: 22px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      text-align: right;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 6px rgba(37, 99, 235, 0.3);
+      outline: none;
+    }
+
+    select {
+      background-color: #f8fafc;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      padding: 15px;
+      border-radius: 12px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <img src="https://innov.plus/logo-1.webp" alt="شعار Innov Plus" class="logo">
+    <h2>استمارة المشاركة في منتديات الأعمال<br>بين الأدمغة والصناعيين</h2>
+
+    <form id="regForm" method="post">
+      <label>الاسم الكامل</label>
+      <input type="text" name="fullname" placeholder="اكتب اسمك الكامل" required>
+
+      <label>رقم الهاتف</label>
+      <div style="display:flex; gap:10px;">
+        <select name="country" style="width:35%;">
+          <option value="+213" selected>🇩🇿 +213 الجزائر</option>
+        </select>
+        <input type="tel" name="phone" placeholder="رقم الهاتف" style="width:65%;" required>
+      </div>
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" name="email" placeholder="example@email.com" required>
+
+      <label>اسم الشركة</label>
+      <input type="text" name="company" placeholder="اسم الشركة">
+
+      <label>نوع الاستثمار (اختياري)</label>
+      <select name="investment" style="height:60px; font-size:16px;">
+        <option value="">اختر نوع الاستثمار</option>
+        <option value="direct_company">استثمار مالي مباشر في المؤسسات المفتوحة</option>
+        <option value="research">استثمار مالي مباشر في الاختراعات الصناعية والبحوث العلمية التطبيقية</option>
+      </select>
+
+      <label>ملاحظة</label>
+      <textarea name="message" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
+
+      <button type="submit">إرسال</button>
+      <p id="message" style="margin-top:10px;"></p>
+    </form>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwvEbVML0wbQRyg3PDmBQNt_X5iqv2ghDZWTzB7irVh7IGGz2wf9Yis_PqjZp1cU1hW/exec"
+    
+    const form = document.getElementById("regForm");
+    const msg = document.getElementById("message");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form) })
+;
+then(response => {
+          msg.style.color = "green";
+          msg.textContent = "✅ تم إرسال بياناتك بنجاح!";
+          form.reset();
+        })
+        .catch(error => {
+          msg.style.color = "red";
+          msg.textContent = "⚠️ حدث خطأ أثناء الإرسال، حاول مجددًا.";
+        });
+    });
+  </script>
+</body>
+</html>
